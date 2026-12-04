@@ -1,13 +1,8 @@
 <?php
 
-#02-03-2019#
-
-$fecha = "#" . date("d-m-Y", strtotime("now")) . "#";
-echo $fecha . "<br>";
-
 function existeFecha(string $fecha): bool
 {
-    $fp = fopen("C:/Users/Juane/EntornoServidor/files/mascotas.txt", "r");
+    $fp = fopen("/var/www/html/EntornoServidor/files/mascotas.txt", "r");
     while (!feof($fp)) {
         $linea = fgets($fp);
         if (trim($linea) == $fecha) {
@@ -20,21 +15,14 @@ function existeFecha(string $fecha): bool
     return false;
 }
 
-$mascotas = [
-    "pepe" => ["canario", 2],
-    "luna" => ["perro", 4],
-    "duque" => ["gato", 6]
-];
-
-
 function anadir(array $array, string $fecha)
 {
     $existe = existeFecha($fecha);
 
     if ($existe) {
 
-        $lectura = fopen("C:/Users/Juane/EntornoServidor/files/mascotas.txt", "r");
-        $fp = fopen("C:/Users/Juane/EntornoServidor/files/mascotas.txt", "a");
+        $lectura = fopen("/var/www/html/EntornoServidor/files/mascotas.txt", "r");
+        $fp = fopen("/var/www/html/EntornoServidor/files/mascotas.txt", "a");
 
         $bandera = true;
 
@@ -57,7 +45,7 @@ function anadir(array $array, string $fecha)
 
     } else {
 
-        $fp = fopen("C:/Users/Juane/EntornoServidor/files/mascotas.txt", "a");
+        $fp = fopen("/var/www/html/EntornoServidor/files/mascotas.txt", "a");
 
         fwrite($fp, $fecha . PHP_EOL);
 
@@ -68,6 +56,3 @@ function anadir(array $array, string $fecha)
         fclose($fp);
     }
 }
-anadir($mascotas, $fecha);
-
-anadir($mascotas, "#03-12-2027#");

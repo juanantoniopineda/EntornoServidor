@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once("funciones.php");
 
 if (!isset($_SESSION["mascotas"])) {
     $_SESSION["mascotas"] = [];
@@ -7,6 +8,12 @@ if (!isset($_SESSION["mascotas"])) {
 
 if (isset($_REQUEST["enviar"])) {
     $_SESSION["mascotas"][$_REQUEST["nombre"]] = [$_REQUEST["tipo"], $_REQUEST["edad"]];
+}
+
+if(isset($_REQUEST["grabar"])){
+    $fecha = "#" . date("d-m-Y", strtotime("now")) . "#";
+    anadir($_SESSION["mascotas"],$fecha);
+    $_SESSION["mascotas"] = [];
 }
 
 ?>
