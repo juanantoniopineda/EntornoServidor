@@ -1,1 +1,2 @@
-Adrian;9
+Juan;106
+pepe;8
