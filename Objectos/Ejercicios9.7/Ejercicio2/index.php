@@ -1,10 +1,17 @@
-
 <?php
 require_once("Menu.php");
 session_start();
 
 if (!isset($_SESSION["menus"])) {
     $_SESSION["menus"] = [];
+}
+
+if (!isset($_SESSION["menuSeleccionado"])) {
+    $_SESSION["menuSeleccionado"] = null;
+}
+
+if (isset($_REQUEST["seleccionar"])) {
+    $_SESSION["menuSeleccionado"] = $_REQUEST["menu"];
 }
 
 if (isset($_REQUEST["crear"])) {
@@ -14,6 +21,10 @@ if (isset($_REQUEST["crear"])) {
     $menu = new Menu($nombre);
 
     $_SESSION["menus"][] = $menu;
+}
+
+if (isset($_REQUEST["guardar"])) {
+    $_SESSION["menus"][$_SESSION["menuSeleccionado"]]->anadirElemento($_REQUEST["titulo"], $_REQUEST["enlace"]);
 }
 
 ?>
@@ -63,6 +74,36 @@ if (isset($_REQUEST["crear"])) {
         <input type="submit" name="seleccionar" value="Seleccionar">
 
     </form>
+
+    <?php if ($_SESSION["menuSeleccionado"] != null) { ?>
+
+        <h2>
+            Añade información para
+            <?php echo $_SESSION["menus"][$_SESSION["menuSeleccionado"]]->getNombre(); ?>
+        </h2>
+
+        <form action="" method="post">
+            Titulo: <input type="text" name="titulo" required> <br>
+            Enlace: <input type="text" name="enlace" required> <br>
+            <input type="submit" name="guardar" value="Enviar">
+        </form>
+
+        <form action="" method="post">
+            <input type="submit" name="horizontal" value="horizontal">
+            <input type="submit" name="vertical" value="vertical">
+        </form>
+
+        <?php
+        if (isset($_REQUEST["horizontal"])) {
+            echo $_SESSION["menus"][$_SESSION["menuSeleccionado"]]->mostrarHorizontal();
+        }
+
+        if (isset($_REQUEST["vertical"])) {
+            echo $_SESSION["menus"][$_SESSION["menuSeleccionado"]]->mostrarVertical();
+        }
+        ?>
+
+    <?php } ?>
 
 </body>
 
